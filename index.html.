@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABSURD SHOW</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #100d1c;
+  color: white;
+  text-align: center;
+}
+header {
+  padding: 45px 15px;
+  background: linear-gradient(135deg,#7928ca,#ff4fa3,#24243e);
+}
+h1 { font-size: 42px; margin: 0; }
+header p { font-size: 15px; letter-spacing: 2px; }
+main { padding: 25px 15px; }
+h2 { color: #ff83cf; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+  gap: 15px;
+  max-width: 650px;
+  margin: 25px auto;
+}
+.card {
+  background: #241c38;
+  padding: 25px 10px;
+  border: 1px solid #7444a0;
+  border-radius: 15px;
+}
+.card span { font-size: 35px; }
+button {
+  background: #e84ca9;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover { background: #a92bce; }
+#surprise { color: #ffd36a; margin: 20px; }
+footer { padding: 25px; color: #aaa; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎪 ABSURD SHOW 🎪</h1>
+<p>¡DONDE LO ABSURDO SE VUELVE REALIDAD!</p>
+</header>
+
+<main>
+<h2>¡BIENVENIDO AL ESPECTÁCULO!</h2>
+<p>¡Hola! Soy Caine, tu anfitrión digital.</p>
+<p>¿Preparado para perder la cordura? XD</p>
+
+<div class="cards">
+<div class="card"><span>🎮</span><h3>GAME ZONE</h3></div>
+<div class="card"><span>😂</span><h3>MEME ZONE</h3></div>
+<div class="card"><span>🧩</span><h3>BRAIN ZONE</h3></div>
+<div class="card"><span>👁️</span><h3>CHAOS ZONE</h3></div>
+</div>
+
+<h2>¿NECESITAS UNA SORPRESA?</h2>
+<button onclick="surprise()">¡SORPRÉNDEME!</button>
+<p id="surprise">Esperando órdenes...</p>
+</main>
+
+<footer>
+ABSURD SHOW © 2026 | ALPHA 1.0
+</footer>
+
+<script>
+function surprise() {
+ const things = [
+  "¡CAINE HA ROBADO TU MICROONDAS!",
+  "ERROR 404: SENTIDO COMÚN NO ENCONTRADO.",
+  "¡UN NUGGET TE ESTÁ OBSERVANDO!",
+  "GLITCH HA ENTRADO EN EL SISTEMA.",
+  "¿POR QUÉ HAY UN PATO EN EL SERVIDOR?",
+  "¡BIENVENIDO AL CAOS!"
+ ];
+ document.getElementById("surprise").textContent =
+ things[Math.floor(Math.random()*things.length)];
+}
+</script>
+
+</body>
+</html>
