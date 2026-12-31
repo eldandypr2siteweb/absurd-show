@@ -4,94 +4,271 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABSURD SHOW</title>
+<title>ABSURD SHOW | Alpha 2.0</title>
 <style>
-* { box-sizing: border-box; }
+:root {
+  --bg:#090914;
+  --panel:#17172a;
+  --text:#f7f5ff;
+  --muted:#bcb9d0;
+  --cyan:#00eaff;
+  --pink:#ff4fbd;
+  --gold:#ffbd59;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #100d1c;
-  color: white;
-  text-align: center;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  transition:.25s;
+}
+body.light {
+  --bg:#eeedfa;
+  --panel:#fff;
+  --text:#17172b;
+  --muted:#55556c;
 }
 header {
-  padding: 45px 15px;
-  background: linear-gradient(135deg,#7928ca,#ff4fa3,#24243e);
+  text-align:center;
+  padding:54px 15px;
+  background:radial-gradient(circle at 50% 0,#55236d,transparent 65%),linear-gradient(135deg,#101027,#21102e);
+  border-bottom:2px solid var(--cyan);
 }
-h1 { font-size: 42px; margin: 0; }
-header p { font-size: 15px; letter-spacing: 2px; }
-main { padding: 25px 15px; }
-h2 { color: #ff83cf; }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
-  gap: 15px;
-  max-width: 650px;
-  margin: 25px auto;
+header h1 {
+  font-size:clamp(38px,8vw,76px);
+  letter-spacing:4px;
+  color:var(--cyan);
+  text-shadow:0 0 20px #00eaff99;
+}
+header p {color:var(--pink);letter-spacing:3px;margin:12px}
+.status {
+  display:inline-block;
+  border:1px solid var(--cyan);
+  border-radius:30px;
+  padding:9px 16px;
+  color:var(--cyan);
+  font-size:13px;
+}
+nav {
+  position:sticky;
+  top:0;
+  z-index:5;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:12px;
+  background:#11111fee;
+}
+nav a {
+  color:white;
+  text-decoration:none;
+  border:1px solid #45455d;
+  border-radius:20px;
+  padding:9px 12px;
+  font-size:13px;
+}
+nav a:hover {background:var(--cyan);color:#101020}
+main {max-width:1100px;margin:auto;padding:25px 16px}
+section {margin:0 0 48px;scroll-margin-top:90px}
+h2 {color:var(--cyan);font-size:27px;margin:0 0 18px}
+.welcome {text-align:center;padding:30px 10px}
+.welcome h2 {color:var(--pink);font-size:32px}
+p {line-height:1.6}
+.muted {color:var(--muted)}
+.host,.feature {
+  background:linear-gradient(130deg,#211537,#142337);
+  border:1px solid var(--pink);
+  border-radius:17px;
+  padding:24px;
+  text-align:center;
+}
+.host h3,.feature h3 {
+  color:var(--gold);
+  font-size:23px;
+  margin-bottom:12px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
 }
 .card {
-  background: #241c38;
-  padding: 25px 10px;
-  border: 1px solid #7444a0;
-  border-radius: 15px;
+  background:var(--panel);
+  border:1px solid #383852;
+  border-radius:16px;
+  padding:21px;
+  transition:.2s;
 }
-.card span { font-size: 35px; }
+.card:hover {
+  transform:translateY(-4px);
+  border-color:var(--cyan);
+  box-shadow:0 0 18px #00eaff22;
+}
+.card h3 {color:var(--cyan);margin-bottom:9px}
+.card p {color:var(--muted)}
 button {
-  background: #e84ca9;
-  color: white;
-  border: none;
-  padding: 13px 20px;
-  border-radius: 10px;
-  font-size: 16px;
-  cursor: pointer;
+  border:0;
+  border-radius:9px;
+  background:var(--pink);
+  color:#151322;
+  font-weight:bold;
+  padding:11px 15px;
+  margin:12px 5px 0 0;
+  cursor:pointer;
+  transition:.2s;
 }
-button:hover { background: #a92bce; }
-#surprise { color: #ffd36a; margin: 20px; }
-footer { padding: 25px; color: #aaa; }
+button:hover {background:var(--cyan);transform:scale(1.04)}
+.result {
+  color:var(--gold);
+  font-weight:bold;
+  line-height:1.6;
+  min-height:28px;
+  margin-top:14px;
+  overflow-wrap:anywhere;
+}
+input {
+  background:#090914;
+  color:white;
+  border:1px solid var(--cyan);
+  border-radius:8px;
+  padding:11px;
+  max-width:100%;
+  margin-top:12px;
+}
+.counter {font-size:34px;color:var(--pink);font-weight:bold}
+footer {
+  text-align:center;
+  padding:30px 15px;
+  border-top:1px solid #35354a;
+  color:var(--muted);
+}
+.small {font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
 
 <header>
-<h1>🎪 ABSURD SHOW 🎪</h1>
-<p>¡DONDE LO ABSURDO SE VUELVE REALIDAD!</p>
+  <h1>ABSURD SHOW</h1>
+  <p>EL ESPECTÁCULO NO TIENE LÍMITES</p>
+  <div class="status">● ALPHA 2.0 ONLINE</div>
 </header>
 
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#arcade">Arcade</a>
+  <a href="#memes">Memes</a>
+  <a href="#cerebro">Acertijos</a>
+  <a href="#ruleta">Ruleta</a>
+  <a href="#misterio">Misterio</a>
+  <a href="#universo">Universo</a>
+  <a href="#perfil">Perfil</a>
+</nav>
+
 <main>
-<h2>¡BIENVENIDO AL ESPECTÁCULO!</h2>
-<p>¡Hola! Soy Caine, tu anfitrión digital.</p>
-<p>¿Preparado para perder la cordura? XD</p>
 
-<div class="cards">
-<div class="card"><span>🎮</span><h3>GAME ZONE</h3></div>
-<div class="card"><span>😂</span><h3>MEME ZONE</h3></div>
-<div class="card"><span>🧩</span><h3>BRAIN ZONE</h3></div>
-<div class="card"><span>👁️</span><h3>CHAOS ZONE</h3></div>
-</div>
+<section class="welcome" id="inicio">
+  <h2>¡BIENVENIDO AL ABSURDO!</h2>
+  <p class="muted">
+    Un universo donde las reglas se fueron de vacaciones
+    y los patos tienen acceso administrativo.
+  </p>
 
-<h2>¿NECESITAS UNA SORPRESA?</h2>
-<button onclick="surprise()">¡SORPRÉNDEME!</button>
-<p id="surprise">Esperando órdenes...</p>
+  <div class="host">
+    <h3>🎩 CAINE, TU ANFITRIÓN</h3>
+    <p id="hostMessage">
+      ¡BIENVENIDO AL ESPECTÁCULO!
+    </p>
+    <button onclick="sayCaine()">HABLAR CON CAINE</button>
+  </div>
+</section>
+
+<section>
+  <h2>📡 NOTICIAS DEL CIRCO</h2>
+  <div class="feature">
+    <h3>¡ÚLTIMA HORA!</h3>
+    <p id="news">Un pato misterioso ha sido visto cerca del arcade.</p>
+    <button onclick="newNews()">OTRA NOTICIA</button>
+  </div>
+</section>
+
+<section id="arcade">
+  <h2>🎮 ARCADE</h2>
+  <div class="grid">
+
+    <div class="card">
+      <h3>🎲 Número misterioso</h3>
+      <p>Descubre tu número de la suerte.</p>
+      <button onclick="playNumber()">JUGAR</button>
+      <div class="result" id="numberResult"></div>
+    </div>
+
+    <div class="card">
+      <h3>🪙 Cara o cruz</h3>
+      <p>Lanza una moneda virtual.</p>
+      <button onclick="playCoin()">LANZAR</button>
+      <div class="result" id="coinResult"></div>
+    </div>
+
+    <div class="card">
+      <h3>🎯 Dado virtual</h3>
+      <p>Un dado, seis caras y veinte comentarios.</p>
+      <button onclick="playDice()">LANZAR DADO</button>
+      <div class="result" id="diceResult"></div>
+    </div>
+
+    <div class="card">
+      <h3>🔢 Adivina el número</h3>
+      <p>Encuentra el número secreto del 1 al 10.</p>
+      <input id="guessInput" type="number" min="1" max="10" placeholder="Tu número">
+      <br>
+      <button onclick="guessNumber()">COMPROBAR</button>
+      <div class="result" id="guessResult"></div>
+    </div>
+
+    <div class="card">
+      <h3>⚡ Prueba de reacción</h3>
+      <p>Espera la señal y pulsa el botón.</p>
+      <button onclick="startReaction()">PREPARAR</button>
+      <button id="reactionButton" onclick="finishReaction()" disabled>¡ESPERA!</button>
+      <div class="result" id="reactionResult"></div>
+    </div>
+
+  </div>
+</section>
+
+<section id="memes">
+  <h2>😂 FÁBRICA DE MEMES</h2>
+  <div class="feature">
+    <h3>GENERADOR DE ABSURDOS</h3>
+    <p>La máquina de memes ha perdido el control.</p>
+    <button onclick="generateMeme()">GENERAR MEME</button>
+    <div class="result" id="memeResult"></div>
+  </div>
+</section>
+
+<section id="cerebro">
+  <h2>🧠 ZONA DEL CEREBRO</h2>
+  <div class="grid">
+
+    <div class="card">
+      <h3>🧩 Acertijos</h3>
+      <p id="riddle">¿Qué tiene agujas, pero no cose?</p>
+      <button onclick="nextRiddle()">OTRO ACERTIJO</button>
+      <button onclick="showAnswer()">VER RESPUESTA</button>
+      <div class="result" id="riddleResult"></div>
+    </div>
+
+    <div class="card">
+      <h3>🧠 Pregunta absurda</h3>
+      <p id="question">¿Qué animal sería el peor presidente de un club de ajedrez?</p>
+      <button onclick="nextQuestion()">OTRA PREGUNTA</button>
+      <div class="result" id="questionResult"></div>
+    </div>
+
+  </div>
+</section>
 </main>
-
-<footer>
-ABSURD SHOW © 2026 | ALPHA 1.0
-</footer>
-
-<script>
-function surprise() {
- const things = [
-  "¡CAINE HA ROBADO TU MICROONDAS!",
-  "ERROR 404: SENTIDO COMÚN NO ENCONTRADO.",
-  "¡UN NUGGET TE ESTÁ OBSERVANDO!",
-  "GLITCH HA ENTRADO EN EL SISTEMA.",
-  "¿POR QUÉ HAY UN PATO EN EL SERVIDOR?",
-  "¡BIENVENIDO AL CAOS!"
- ];
- document.getElementById("surprise").textContent =
- things[Math.floor(Math.random()*things.length)];
-}
-</script>
-
 </body>
 </html>
